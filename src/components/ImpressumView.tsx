@@ -74,7 +74,7 @@ export default function ImpressumView() {
           </h2>
           <div className="font-serif text-sm text-cream-parchment/80 space-y-1">
             <p>
-              <span className="text-cream-parchment/50">Telefon:</span> 03583 5495389
+              <span className="text-cream-parchment/50">Telefon:</span> 03583 9389365
             </p>
             <p>
               <span className="text-cream-parchment/50">E-Mail:</span> finanzen@dlr-gastro-event.de

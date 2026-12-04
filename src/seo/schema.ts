@@ -68,7 +68,7 @@ export function generateStructuredData() {
         url: `${BASE_URL}/`,
         image: `${BASE_URL}/android-chrome-512x512.png`,
         logo: `${BASE_URL}/android-chrome-512x512.png`,
-        telephone: '+49 3583 5495389',
+        telephone: '+49 3583 9389365',
         email: 'drakzittau@dlr-gastro-event.de',
         servesCuisine: ['Deutsch', 'Mittelalterlich', 'Rustikal'],
         priceRange: '€€',

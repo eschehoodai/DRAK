@@ -885,8 +885,8 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
                     <Phone className="h-3.5 w-3.5 text-gold-primary shrink-0" />
                     <span>
                       Tavernen-Telefon:{' '}
-                      <a href="tel:035835495389" onClick={trackPhoneCallClick} className="text-gold-bright hover:text-gold-primary underline font-bold">
-                        03583 5495389
+                      <a href="tel:035839389365" onClick={trackPhoneCallClick} className="text-gold-bright hover:text-gold-primary underline font-bold">
+                        03583 9389365
                       </a>
                     </span>
                   </div>
@@ -908,8 +908,8 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
                     </p>
                     <p>
                       • <strong className="text-gold-bright">Persönlich Bescheid geben:</strong> Ruft uns gern direkt unter{' '}
-                      <a href="tel:035835495389" onClick={trackPhoneCallClick} className="text-gold-bright hover:text-gold-primary underline font-bold">
-                        03583 5495389
+                      <a href="tel:035839389365" onClick={trackPhoneCallClick} className="text-gold-bright hover:text-gold-primary underline font-bold">
+                        03583 9389365
                       </a>{' '}
                       an – besonders bei kurzfristigen Änderungen oder veränderter Gästeanzahl.
                     </p>
@@ -971,11 +971,11 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
                   <p className="font-serif text-sm text-cream-parchment/90 mt-1">
                     Ruft unsere Wirtsleute direkt in der Taverne an:{' '}
                     <a 
-                      href="tel:035835495389" 
+                      href="tel:035839389365" 
                       onClick={trackPhoneCallClick}
                       className="font-bold text-gold-bright hover:text-gold-primary underline tracking-wider inline-flex items-center gap-1"
                     >
-                      03583 5495389
+                      03583 9389365
                     </a>
                   </p>
                 </div>

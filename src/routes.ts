@@ -82,10 +82,10 @@ export const SCREEN_META: Record<Screen, RouteMeta> = {
   [Screen.JOBS]: {
     title: 'Jobs & Tavernen-Zunft Karriere | Drachen Taverne Zittau',
     description:
-      'Werde Teil unserer Tavernen-Zunft! Aktuelle Stellenangebote für Servicekräfte, Küchenhilfen und Köche in der Drachen Taverne Zittau. Jetzt bewerben.',
+      'Werde Teil unserer Tavernen-Zunft! Ab Januar suchen wir einen Koch / eine Köchin in Teilzeit (ab 25 Std./Woche) sowie Servicekräfte in der Drachen Taverne Zittau. Jetzt kurz bewerben.',
     ogTitle: 'Karriere & Jobs – Drachen Taverne Zittau',
     ogDescription:
-      'Offene Stellen in der Drachen Taverne Zittau: Werdet Teil unserer Tavernen-Zunft in Service und Küche.',
+      'Ab Januar Koch / Köchin in Teilzeit (ab 25 Std./Woche) gesucht! Werdet Teil unserer Tavernen-Zunft in der Drachen Taverne Zittau.',
     ogType: 'website',
     canonical: `${BASE_URL}/jobs`,
     navLabel: 'Zunft (Jobs)',

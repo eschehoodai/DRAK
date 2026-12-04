@@ -58,12 +58,12 @@ export default function Footer({ onNavigate }: FooterProps) {
               <li className="flex items-center space-x-3">
                 <Phone className="h-4 w-4 text-gold-primary shrink-0" />
                 <a 
-                  href="tel:035835495389" 
+                  href="tel:035839389365" 
                   onClick={trackPhoneCallClick}
                   className="font-serif font-bold text-gold-bright hover:text-gold-primary hover:underline transition-colors"
-                  title="Telefonisch kontaktieren: 03583 5495389"
+                  title="Telefonisch kontaktieren: 03583 9389365"
                 >
-                  Telefon: 03583 5495389
+                  Telefon: 03583 9389365
                 </a>
               </li>
               <li className="flex items-start space-x-3">
@@ -128,7 +128,10 @@ export default function Footer({ onNavigate }: FooterProps) {
             <a id="ftr-lnk-menu" href={SCREEN_PATHS[Screen.MENU]} onClick={handleNavClick(Screen.MENU)} title={SCREEN_META[Screen.MENU].navTooltip} className="hover:text-gold-primary transition-colors">Speisekarte</a>
             <a id="ftr-lnk-reserve" href={SCREEN_PATHS[Screen.RESERVE]} onClick={handleNavClick(Screen.RESERVE)} title={SCREEN_META[Screen.RESERVE].navTooltip} className="hover:text-gold-primary transition-colors">Reservierung</a>
             <a id="ftr-lnk-gallery" href={SCREEN_PATHS[Screen.GALLERY]} onClick={handleNavClick(Screen.GALLERY)} title={SCREEN_META[Screen.GALLERY].navTooltip} className="hover:text-gold-primary transition-colors">Galerie</a>
-            <a id="ftr-lnk-jobs" href={SCREEN_PATHS[Screen.JOBS]} onClick={handleNavClick(Screen.JOBS)} title={SCREEN_META[Screen.JOBS].navTooltip} className="hover:text-gold-primary transition-colors">Jobs</a>
+            <a id="ftr-lnk-jobs" href={SCREEN_PATHS[Screen.JOBS]} onClick={handleNavClick(Screen.JOBS)} title={SCREEN_META[Screen.JOBS].navTooltip} className="hover:text-gold-primary transition-colors inline-flex items-center gap-1.5">
+              <span>Jobs</span>
+              <span className="rounded border border-gold-primary/40 bg-gold-primary/10 px-1.5 py-0.5 font-cinzel text-[9px] font-bold tracking-wider text-gold-bright uppercase">Koch ab Jan.</span>
+            </a>
             <a id="ftr-lnk-impressum" href={SCREEN_PATHS[Screen.IMPRESSUM]} onClick={handleNavClick(Screen.IMPRESSUM)} title={SCREEN_META[Screen.IMPRESSUM].navTooltip} className="hover:text-gold-primary transition-colors">Impressum</a>
             <a id="ftr-lnk-datenschutz" href={SCREEN_PATHS[Screen.DATENSCHUTZ]} onClick={handleNavClick(Screen.DATENSCHUTZ)} title={SCREEN_META[Screen.DATENSCHUTZ].navTooltip} className="hover:text-gold-primary transition-colors">Datenschutz</a>
             <button id="ftr-lnk-cookies" onClick={openSettings} title="Cookie-Präferenzen anpassen" className="hover:text-gold-primary transition-colors cursor-pointer">Cookie-Einstellungen</button>

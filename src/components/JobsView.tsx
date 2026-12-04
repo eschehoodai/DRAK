@@ -10,7 +10,7 @@ import { Briefcase, User, Mail, Phone, ScrollText } from 'lucide-react';
 const POSITIONS: JobPosition[] = ['Servicekraft', 'Koch/Köchin'];
 
 export default function JobsView() {
-  const [position, setPosition] = useState<JobPosition>('Servicekraft');
+  const [position, setPosition] = useState<JobPosition>('Koch/Köchin');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -74,7 +74,7 @@ export default function JobsView() {
 
   const resetForm = () => {
     setSubmitted(null);
-    setPosition('Servicekraft');
+    setPosition('Koch/Köchin');
     setName('');
     setEmail('');
     setPhone('');
@@ -142,8 +142,55 @@ export default function JobsView() {
             </button>
           </div>
         ) : (
-          /* ================= APPLICATION FORM ================= */
-          <form
+          <div className="space-y-8">
+            {/* ================= FEATURED JOB CALLOUT: KOCH AB JANUAR ================= */}
+            <div
+              id="koch-januar-callout"
+              className="relative border border-gold-primary/60 bg-gradient-to-br from-tavern-dark/90 via-void-black/95 to-tavern-dark/80 p-6 md:p-8 shadow-[0_0_25px_rgba(212,175,55,0.12)]"
+            >
+              <div className="gilded-corner gilded-corner-tl" />
+              <div className="gilded-corner gilded-corner-tr" />
+              <div className="gilded-corner gilded-corner-bl" />
+              <div className="gilded-corner gilded-corner-br" />
+
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="inline-block border border-gold-primary/60 bg-gold-primary/15 px-3 py-1 font-cinzel text-[11px] font-black tracking-widest text-gold-bright uppercase">
+                  Aktuell gesucht • Ab Januar
+                </span>
+                <span className="inline-block border border-gold-secondary/40 bg-void-black/60 px-3 py-1 font-cinzel text-[11px] font-bold tracking-wider text-cream-parchment/85 uppercase">
+                  Teilzeit ab 25 Std./Woche
+                </span>
+              </div>
+
+              <h2 className="font-cinzel text-xl md:text-2xl font-black tracking-wider text-gold-bright uppercase mb-2">
+                Koch / Köchin für unsere Tavernen-Küche
+              </h2>
+              <p className="font-serif text-sm md:text-base text-cream-parchment/80 leading-relaxed mb-5">
+                Ab Januar suchen wir tatkräftige Verstärkung am Herd in Teilzeit (ab 25 Stunden/Woche). Euch erwarten ein herzliches Team auf Augenhöhe, ehrliche Küche und planbare Schichten im Herzen von Zittau.
+              </p>
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPosition('Koch/Köchin');
+                    document.getElementById('jobs-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="bg-gold-primary border border-gold-primary px-5 py-2.5 font-cinzel text-xs font-black tracking-widest uppercase text-void-black hover:bg-gold-bright transition-all cursor-pointer text-center"
+                >
+                  Jetzt als Koch/Köchin bewerben
+                </button>
+                <a
+                  href="tel:035839389365"
+                  className="border border-gold-secondary/50 bg-void-black/50 px-5 py-2.5 font-cinzel text-xs font-bold tracking-wider uppercase text-gold-bright hover:border-gold-primary hover:bg-gold-primary/10 transition-all text-center"
+                >
+                  Oder kurz anrufen: 03583 9389365
+                </a>
+              </div>
+            </div>
+
+            {/* ================= APPLICATION FORM ================= */}
+            <form
             id="jobs-form"
             onSubmit={handleSubmit}
             className="relative border border-gold-secondary/40 bg-tavern-dark/40 p-6 md:p-12"
@@ -263,7 +310,8 @@ export default function JobsView() {
                 {isSubmitting ? 'Brieftaube fliegt...' : 'Kurzbewerbung jetzt absenden'}
               </button>
             </div>
-          </form>
+            </form>
+          </div>
         )}
       </div>
     </section>

@@ -95,12 +95,12 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
               {isTavernOpenNow && (
                 <a
                   id="hero-btn-phone"
-                  href="tel:035835495389"
+                  href="tel:035839389365"
                   onClick={trackPhoneCallClick}
                   className="border border-gold-primary/60 bg-gold-primary/10 backdrop-blur-sm px-6 py-3.5 font-cinzel text-xs font-bold uppercase tracking-widest text-gold-bright hover:bg-gold-primary hover:text-void-black transition-all cursor-pointer text-center flex items-center justify-center gap-2"
                 >
                   <Phone className="h-4 w-4 shrink-0" />
-                  <span>03583 5495389</span>
+                  <span>03583 9389365</span>
                 </a>
               )}
             </div>
@@ -490,15 +490,54 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
               {isTavernOpenNow && (
                 <a
                   id="bottom-cta-phone"
-                  href="tel:035835495389"
+                  href="tel:035839389365"
                   onClick={trackPhoneCallClick}
                   className="border border-gold-secondary/60 bg-gold-primary/10 px-8 py-4 font-cinzel text-xs font-bold uppercase tracking-widest text-gold-bright hover:bg-gold-primary hover:text-void-black transition-all cursor-pointer text-center flex items-center justify-center gap-2"
                 >
                   <Phone className="h-4 w-4 shrink-0" />
-                  <span>03583 5495389</span>
+                  <span>03583 9389365</span>
                 </a>
               )}
             </div>
+          </div>
+        </div>
+
+        {/* Subtle Recruitment Callout (Koch ab Januar, Teilzeit ab 25h) */}
+        <div
+          id="home-koch-recruitment"
+          className="mt-12 relative border border-gold-secondary/40 bg-tavern-dark/45 p-6 sm:p-8 text-left flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+        >
+          <div className="gilded-corner gilded-corner-tl" />
+          <div className="gilded-corner gilded-corner-tr" />
+          <div className="gilded-corner gilded-corner-bl" />
+          <div className="gilded-corner gilded-corner-br" />
+
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 font-cinzel text-[11px] font-black tracking-widest text-gold-bright uppercase">
+                <UtensilsCrossed className="h-3.5 w-3.5 text-gold-primary" />
+                Tavernen-Zunft • Ab Januar
+              </span>
+              <span className="border border-gold-primary/40 bg-gold-primary/10 px-2.5 py-0.5 font-cinzel text-[10px] font-bold tracking-wider text-gold-bright uppercase">
+                Teilzeit ab 25 Std./Woche
+              </span>
+            </div>
+            <h3 className="font-cinzel text-lg sm:text-xl font-bold tracking-wider text-cream-parchment uppercase">
+              Wir suchen Verstärkung am Herd: Koch / Köchin (m/w/d)
+            </h3>
+            <p className="font-serif text-sm text-cream-parchment/70 leading-relaxed">
+              Ab Januar suchen wir einen Koch bzw. eine Köchin in Teilzeit ab 25 Stunden pro Woche. Ehrliche Küche, ein herzliches Team und eine unkomplizierte Kurzbewerbung in 60 Sekunden.
+            </p>
+          </div>
+
+          <div className="shrink-0 w-full md:w-auto">
+            <button
+              id="home-cta-koch-jobs"
+              onClick={() => onNavigate(Screen.JOBS)}
+              className="w-full md:w-auto border border-gold-primary bg-gold-primary/15 px-6 py-3 font-cinzel text-xs font-black tracking-widest uppercase text-gold-bright hover:bg-gold-primary hover:text-void-black transition-all cursor-pointer text-center"
+            >
+              Zur Kurzbewerbung
+            </button>
           </div>
         </div>
       </section>

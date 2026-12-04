@@ -185,14 +185,14 @@ export default function Header({ currentScreen, onNavigate }: HeaderProps) {
           {isTavernOpenNow && (
             <a
               id="hdr-cta-phone"
-              href="tel:035835495389"
+              href="tel:035839389365"
               onClick={trackPhoneCallClick}
               className="flex items-center justify-center md:space-x-1.5 border border-gold-secondary/40 bg-gold-primary/10 p-1.5 sm:p-2 md:px-3 md:py-2 font-cinzel text-xs font-bold text-gold-bright hover:bg-gold-primary hover:text-void-black transition-all duration-300 cursor-pointer whitespace-nowrap shrink-0"
-              title="Direkt in der Taverne anrufen: 03583 5495389"
-              aria-label="Direkt in der Taverne anrufen: 03583 5495389"
+              title="Direkt in der Taverne anrufen: 03583 9389365"
+              aria-label="Direkt in der Taverne anrufen: 03583 9389365"
             >
               <Phone className="h-4 w-4 md:h-3.5 md:w-3.5 shrink-0" />
-              <span className="hidden md:inline">03583 5495389</span>
+              <span className="hidden md:inline">03583 9389365</span>
             </a>
           )}
 
@@ -415,13 +415,13 @@ export default function Header({ currentScreen, onNavigate }: HeaderProps) {
               {/* Sekundär-CTA: Telefonisch reservieren */}
               <a
                 id="hdr-drawer-cta-phone"
-                href="tel:035835495389"
+                href="tel:035839389365"
                 onClick={trackPhoneCallClick}
-                title="Telefonisch reservieren: 03583 5495389"
+                title="Telefonisch reservieren: 03583 9389365"
                 className="w-full py-2.5 px-3 rounded-xl border border-gold-secondary/40 bg-void-black/80 hover:bg-gold-primary/10 text-gold-bright font-cinzel text-xs font-bold flex items-center justify-center space-x-2 transition-colors cursor-pointer"
               >
                 <Phone className="h-3.5 w-3.5 text-gold-primary shrink-0" />
-                <span>Telefonisch reservieren: 03583 5495389</span>
+                <span>Telefonisch reservieren: 03583 9389365</span>
               </a>
 
               {/* Anschrift */}

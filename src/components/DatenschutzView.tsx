@@ -93,7 +93,7 @@ export default function DatenschutzView() {
             <p>Innere Weberstraße 11</p>
             <p>02763 Zittau</p>
             <p className="pt-1">Vertreten durch: Robert Koch</p>
-            <p className="pt-1">Telefon: 03583 5495389</p>
+            <p className="pt-1">Telefon: 03583 9389365</p>
             <p>
               E-Mail:{' '}
               <a href="mailto:drakzittau@dlr-gastro-event.de" className="text-gold-bright hover:underline">
