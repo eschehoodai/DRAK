@@ -95,9 +95,16 @@ function WochenangebotCard({ item }: { item: WochenangebotItem }) {
   );
 }
 
-export default function Wochenangebot() {
-  const [angebote, setAngebote] = useState<WochenangebotItem[] | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+interface WochenangebotProps {
+  initialAngebote?: WochenangebotItem[];
+}
+
+export default function Wochenangebot({ initialAngebote }: WochenangebotProps) {
+  const initialValid = Array.isArray(initialAngebote)
+    ? initialAngebote.filter((item) => item && typeof item.name === 'string' && item.name.trim().length > 0)
+    : null;
+  const [angebote, setAngebote] = useState<WochenangebotItem[] | null>(initialValid);
+  const [loading, setLoading] = useState<boolean>(initialValid === null);
 
   useEffect(() => {
     let isMounted = true;

@@ -11,6 +11,7 @@ export default function ConsentNotice({ onNavigateDatenschutz }: CookieBannerPro
   const {
     consent,
     hasConsented,
+    isReady,
     acceptAll,
     acceptNecessary,
     updateConsent,
@@ -36,7 +37,7 @@ export default function ConsentNotice({ onNavigateDatenschutz }: CookieBannerPro
 
   return (
     <>
-      {!hasConsented && (
+      {isReady && !hasConsented && (
         <div className={styles.banner} role="dialog" aria-label="Cookie-Banner">
           <div className={styles.bannerInner}>
             <p className={styles.bannerText}>

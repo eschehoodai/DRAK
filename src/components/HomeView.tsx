@@ -1,12 +1,15 @@
 import React from 'react';
 import { Screen } from '../types';
-import { Shield, Sparkles, BookOpen, Quote, Flame, MapPin, Phone, Snowflake, Castle, UtensilsCrossed } from 'lucide-react';
+import { Shield, Sparkles, BookOpen, Quote, Flame, MapPin, Phone, Snowflake, Castle, UtensilsCrossed, ChevronDown, ExternalLink, HelpCircle } from 'lucide-react';
 import { useIsTavernOpen } from '../utils/openingHours';
 import { trackPhoneCallClick } from '../utils/gtag';
+import { SCREEN_PATHS } from '../routes';
+import { GOOGLE_BUSINESS_URL, HOME_FAQ_ITEMS } from '../seo/faqData';
 import candlelitGobletImage from '../assets/images/Speise2.webp';
-import essenDrakImage from '../assets/images/essen-restaurant-zittau-drak.jpg';
+import essenDrakImage from '../assets/images/essen-restaurant-zittau-drak.webp';
 import logoDrak from '../assets/images/logo-drak.webp';
 import headerVideo from '../assets/images/headervideo.webm';
+import headerVideoPoster from '../assets/images/headervideo-poster.webp';
 import gewoelbeVideo from '../assets/images/gewölbe.mp4';
 import tafelVideo from '../assets/images/tafel.webm';
 import SilvesterBanner from './SilvesterBanner';
@@ -38,6 +41,8 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
         <div className="absolute inset-0 h-full w-full overflow-hidden">
           <video
             src={headerVideo}
+            poster={headerVideoPoster}
+            preload="metadata"
             autoPlay
             loop
             muted
@@ -66,7 +71,7 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             </div>
 
             <h1 className="font-cinzel text-[clamp(1.5rem,6.5vw,4.5rem)] font-black tracking-normal text-gold-bright sm:tracking-widest leading-tight sm:leading-none">
-              DRACHENTAVERNE ZITTAU
+              DRACHEN TAVERNE ZITTAU
             </h1>
 
             <p className="font-cinzel text-xs tracking-widest text-gold-primary/80 -mt-2 sm:-mt-4">
@@ -78,20 +83,28 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <button
+              <a
                 id="hero-btn-menu"
-                onClick={() => onNavigate(Screen.MENU)}
+                href={SCREEN_PATHS[Screen.MENU]}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(Screen.MENU);
+                }}
                 className="bg-gold-primary border border-gold-primary px-6 py-3.5 font-cinzel text-xs font-black uppercase tracking-widest text-void-black hover:bg-gold-bright transition-all cursor-pointer text-center"
               >
                 Die Speisekarte studieren
-              </button>
-              <button
+              </a>
+              <a
                 id="hero-btn-reserve"
-                onClick={() => onNavigate(Screen.RESERVE)}
+                href={SCREEN_PATHS[Screen.RESERVE]}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(Screen.RESERVE);
+                }}
                 className="border border-gold-secondary bg-void-black/60 backdrop-blur-sm px-6 py-3.5 font-cinzel text-xs font-bold uppercase tracking-widest text-gold-secondary hover:text-gold-bright hover:bg-gold-secondary/15 transition-all cursor-pointer text-center"
               >
                 Hoftafel Reservieren
-              </button>
+              </a>
               {isTavernOpenNow && (
                 <a
                   id="hero-btn-phone"
@@ -216,13 +229,17 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
                     </div>
                   </div>
                 </div>
-              <button
+              <a
                 id="sage-btn-reserve"
-                onClick={() => onNavigate(Screen.RESERVE)}
-                className="w-full bg-gold-primary border border-gold-primary px-6 py-4 font-cinzel text-xs font-black uppercase tracking-widest text-void-black hover:bg-gold-bright transition-all cursor-pointer text-center whitespace-nowrap"
+                href={SCREEN_PATHS[Screen.RESERVE]}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(Screen.RESERVE);
+                }}
+                className="block w-full bg-gold-primary border border-gold-primary px-6 py-4 font-cinzel text-xs font-black uppercase tracking-widest text-void-black hover:bg-gold-bright transition-all cursor-pointer text-center whitespace-nowrap"
               >
                 Jetzt Reservieren
-              </button>
+              </a>
             </div>
           </div>
 
@@ -236,7 +253,10 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             <div className="relative h-full w-full overflow-hidden border border-gold-secondary/15">
               <img
                 src={essenDrakImage}
-                alt="Oberlausitzer Spezialitäten in der Drachentaverne Zittau"
+                alt="Oberlausitzer Spezialitäten im Mittelalter-Restaurant Drachen Taverne Zittau"
+                width={960}
+                height={1000}
+                loading="lazy"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center opacity-90 filter saturate-100 contrast-105 brightness-100 transition-transform duration-700 hover:scale-105"
               />
@@ -295,13 +315,17 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
                   Massive, kreuzförmige Deckenbögen und schwere Eichentische für große Bünde, getaucht in warmes, flackerndes Kerzenlicht. Ideal für königliche Gelage.
                 </p>
               </div>
-              <button
+              <a
                 id="btn-chamber-kit"
-                onClick={() => onNavigate(Screen.RESERVE)}
-                className="mt-6 text-left font-cinzel text-xs tracking-widest font-bold text-gold-secondary hover:text-gold-bright transition-colors uppercase cursor-pointer"
+                href={SCREEN_PATHS[Screen.RESERVE]}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(Screen.RESERVE);
+                }}
+                className="mt-6 inline-block text-left font-cinzel text-xs tracking-widest font-bold text-gold-secondary hover:text-gold-bright transition-colors uppercase cursor-pointer"
               >
                 Hier Platz nehmen →
-              </button>
+              </a>
             </div>
 
             {/* Chamber 2 - Biergarten (Winterschlaf / Eingegraut mit Frost-Animationen) */}
@@ -394,14 +418,18 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
                   <span className="inline-block w-2 h-2 rounded-full bg-sky-400/80 shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
                   Freisitz pausiert
                 </span>
-                <button
+                <a
                   id="btn-chamber-biergarten"
-                  onClick={() => onNavigate(Screen.RESERVE)}
-                  className="text-left font-cinzel text-xs tracking-widest font-bold text-zinc-300 hover:text-gold-bright transition-colors uppercase cursor-pointer flex items-center gap-1.5 group/btn"
+                  href={SCREEN_PATHS[Screen.RESERVE]}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(Screen.RESERVE);
+                  }}
+                  className="text-left font-cinzel text-xs tracking-widest font-bold text-zinc-300 hover:text-gold-bright transition-colors uppercase cursor-pointer inline-flex items-center gap-1.5 group/btn"
                 >
                   <span>Im warmen Saal Platz nehmen</span>
                   <span className="transition-transform duration-300 group-hover/btn:translate-x-1">→</span>
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -434,7 +462,7 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
               <div className="h-0.5 w-6 bg-gold-secondary" />
               <div>
                 <p className="font-cinzel text-sm font-bold text-gold-primary tracking-widest uppercase">Peggy Simon</p>
-                <p className="font-serif text-xs text-cream-parchment/50">Bewertung on Google</p>
+                <p className="font-serif text-xs text-cream-parchment/50">Bewertung auf Google</p>
               </div>
             </div>
           </div>
@@ -453,6 +481,56 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             </div>
           </div>
         </div>
+
+        <div className="mt-8 text-center">
+          <a
+            href={GOOGLE_BUSINESS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border border-gold-secondary/40 bg-void-black/60 px-5 py-2.5 font-cinzel text-xs font-bold tracking-widest uppercase text-gold-secondary hover:border-gold-primary hover:text-gold-bright transition-colors"
+            title="Alle Google-Bewertungen und Standort der Drachen Taverne Zittau ansehen"
+          >
+            <span>Alle Bewertungen &amp; Standort auf Google ansehen</span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+          </a>
+        </div>
+
+        {/* ================= GEO-FAQ SECTION ================= */}
+        <section id="home-faq" aria-labelledby="home-faq-heading" className="mt-20 text-left">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center space-x-2 text-gold-primary font-cinzel text-xs font-extrabold tracking-widest uppercase mb-2">
+              <HelpCircle className="h-4 w-4" />
+              <span>Wissenswertes für Gäste</span>
+            </div>
+            <h2
+              id="home-faq-heading"
+              className="font-cinzel text-2xl sm:text-3xl font-bold tracking-widest text-gold-bright uppercase"
+            >
+              Häufige Fragen zum Restaurant
+            </h2>
+            <p className="mt-2 font-serif text-sm text-cream-parchment/65 max-w-xl mx-auto">
+              Alle wichtigen Antworten rund um Speisekarte, Silber &amp; Kupfer, Öffnungszeiten, Tischreservierung und Anfahrt in Zittau.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {HOME_FAQ_ITEMS.map((faq, idx) => (
+              <details
+                key={idx}
+                open={idx === 0}
+                className="group relative border border-gold-secondary/35 bg-tavern-dark/25 open:border-gold-primary/60 open:bg-tavern-dark/45 transition-colors"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6 font-cinzel text-sm sm:text-base font-bold tracking-wide text-gold-bright hover:text-gold-primary">
+                  <span>{faq.question}</span>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-gold-secondary transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 font-serif text-sm sm:text-base leading-relaxed text-cream-parchment/80 border-t border-gold-secondary/15">
+                  <p className="pt-4">{faq.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
 
         {/* Main CTA */}
         <div className="mt-20 border border-gold-primary/30 p-12 relative z-10 overflow-hidden">
@@ -480,13 +558,17 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
               Die Kessel brutzeln und die Krüge stehen bereit. Eilt Euch, edler Gefährte – unsere Gewölbe sind begehrt im gesamten Drachenfelsland!
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button
+              <a
                 id="bottom-cta-reserve"
-                onClick={() => onNavigate(Screen.RESERVE)}
+                href={SCREEN_PATHS[Screen.RESERVE]}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(Screen.RESERVE);
+                }}
                 className="bg-gold-primary border border-gold-primary px-8 py-4 font-cinzel text-xs font-black uppercase tracking-widest text-void-black hover:bg-gold-bright transition-all cursor-pointer text-center"
               >
                 Tafel Online Buchen
-              </button>
+              </a>
               {isTavernOpenNow && (
                 <a
                   id="bottom-cta-phone"
@@ -531,13 +613,17 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
           </div>
 
           <div className="shrink-0 w-full md:w-auto">
-            <button
+            <a
               id="home-cta-koch-jobs"
-              onClick={() => onNavigate(Screen.JOBS)}
-              className="w-full md:w-auto border border-gold-primary bg-gold-primary/15 px-6 py-3 font-cinzel text-xs font-black tracking-widest uppercase text-gold-bright hover:bg-gold-primary hover:text-void-black transition-all cursor-pointer text-center"
+              href={SCREEN_PATHS[Screen.JOBS]}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(Screen.JOBS);
+              }}
+              className="block w-full md:w-auto border border-gold-primary bg-gold-primary/15 px-6 py-3 font-cinzel text-xs font-black tracking-widest uppercase text-gold-bright hover:bg-gold-primary hover:text-void-black transition-all cursor-pointer text-center"
             >
               Zur Kurzbewerbung
-            </button>
+            </a>
           </div>
         </div>
       </section>

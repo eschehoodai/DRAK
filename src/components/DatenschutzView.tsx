@@ -1,16 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useCookieConsent } from '../context/CookieContext';
 
 export default function DatenschutzView() {
   const { openSettings } = useCookieConsent();
-
-  useEffect(() => {
-    document.title = 'Datenschutzerklärung – Drachen Taverne';
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute('content', 'Datenschutzerklärung der Drachen Taverne (Drak Zittau DLR Gastro Event UG) gemäß DSGVO.');
-    }
-  }, []);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });

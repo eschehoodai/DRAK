@@ -10,6 +10,7 @@ export interface CookieConsent {
 interface CookieContextType {
   consent: CookieConsent;
   hasConsented: boolean;
+  isReady: boolean;
   acceptAll: () => void;
   acceptNecessary: () => void;
   updateConsent: (consent: Partial<CookieConsent>) => void;
@@ -29,6 +30,9 @@ const defaultConsent: CookieConsent = {
 const CookieContext = createContext<CookieContextType | null>(null);
 
 function loadConsent(): { consent: CookieConsent; hasConsented: boolean } {
+  if (typeof window === 'undefined') {
+    return { consent: defaultConsent, hasConsented: false };
+  }
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
@@ -42,18 +46,29 @@ function loadConsent(): { consent: CookieConsent; hasConsented: boolean } {
 }
 
 function saveConsent(consent: CookieConsent): void {
+  if (typeof window === 'undefined') return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
 }
 
 export function CookieProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState(loadConsent);
+  const [state, setState] = useState<{ consent: CookieConsent; hasConsented: boolean }>({
+    consent: defaultConsent,
+    hasConsented: false,
+  });
+  const [isReady, setIsReady] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   useEffect(() => {
-    if (state.hasConsented) {
+    const loaded = loadConsent();
+    setState(loaded);
+    setIsReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (isReady && state.hasConsented) {
       updateGtagConsent(state.consent.analytics);
     }
-  }, [state.hasConsented, state.consent.analytics]);
+  }, [isReady, state.hasConsented, state.consent.analytics]);
 
   const acceptAll = useCallback(() => {
     const consent: CookieConsent = { necessary: true, functional: true, analytics: true };
@@ -83,6 +98,7 @@ export function CookieProvider({ children }: { children: React.ReactNode }) {
       value={{
         consent: state.consent,
         hasConsented: state.hasConsented,
+        isReady,
         acceptAll,
         acceptNecessary,
         updateConsent,

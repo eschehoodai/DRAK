@@ -1,10 +1,40 @@
 User-agent: *
 Allow: /
-
-# Interne Endpunkte und Backend-Dateien vor Indexierung schützen
 Disallow: /admin.php
 Disallow: /db.php
 Disallow: /tischplan.php
+Disallow: /data/
+Disallow: /*.php$
+
+# KI-Suchmaschinen explizit für öffentliche HTML-Seiten, Bilder & llms.txt zulassen
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /data/
+Disallow: /*.php$
+
+User-agent: GPTBot
+Allow: /
+Disallow: /data/
+Disallow: /*.php$
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /data/
+Disallow: /*.php$
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /data/
+Disallow: /*.php$
+
+User-agent: Applebot
+Allow: /
+Disallow: /data/
+Disallow: /*.php$
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /data/
 Disallow: /*.php$
 
 Sitemap: https://drakzittau.de/sitemap.xml

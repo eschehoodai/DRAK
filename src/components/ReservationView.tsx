@@ -281,8 +281,14 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
   const isInquiry = guests >= 11;
   const isLargeGroup = guests >= 20;
   
-  // Initialize default date to incoming date or next open day
-  const [date, setDate] = useState(() => initialDate || getNextOpenDate(new Date()));
+  // Deterministic initial date for SSR/hydration; client sets next open day in useEffect
+  const [date, setDate] = useState(() => initialDate || '');
+
+  useEffect(() => {
+    if (!date && !initialDate) {
+      setDate(getNextOpenDate(new Date()));
+    }
+  }, [date, initialDate]);
   const [time, setTime] = useState('18:00');
   const [vault, setVault] = useState('Die Grosse Kathedrale');
   const [notes, setNotes] = useState(initialNotes || '');
@@ -953,11 +959,11 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
               <div className="gilded-corner gilded-corner-br" />
 
               <div className="text-center mb-6">
-                <h3 className="font-cinzel text-2xl font-bold tracking-widest text-gold-bright uppercase">
+                <h1 className="font-cinzel text-2xl font-bold tracking-widest text-gold-bright uppercase">
                   EINE TAFEL RESERVIEREN
-                </h3>
-                <p className="font-serif text-xs italic text-cream-parchment/60 mt-1">
-                  Sichert Euch Euer Festmahl rechtzeitig bei Kerzenschein
+                </h1>
+                <p className="font-serif text-xs italic text-cream-parchment/70 mt-1.5">
+                  Online-Tischreservierung im Mittelalter-Restaurant Drachen Taverne Zittau · Historisches Gewölbe &amp; Biergarten
                 </p>
               </div>
 

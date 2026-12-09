@@ -1,224 +1,237 @@
 #!/usr/bin/env node
 
 /**
- * Prerender Script for Drachen Taverne Zittau
- * 
- * Generates static HTML files for each route after `vite build`
- * so search engine crawlers (especially Googlebot) receive the exact
- * <title>, <meta description>, canonical link, OpenGraph tags, and
- * Schema.org structured data directly without waiting for JavaScript execution.
+ * Full SSG Prerender Script for Drachen Taverne Zittau
+ *
+ * Uses the Vite SSR bundle (`dist-ssr/entry-server.js`) to render complete,
+ * crawlable HTML into `<div id="root">...</div>` for every route, injects
+ * route-specific SEO/GEO meta tags & JSON-LD from `src/routes.ts` and
+ * `src/seo/schema.ts`, outputs clean flat HTML files (`speisekarte.html`, etc.)
+ * to eliminate Apache trailing-slash conflicts, updates `sitemap.xml`, and
+ * cleans up `dist-ssr/`.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const distDir = path.resolve(projectRoot, 'dist');
+const ssrDir = path.resolve(projectRoot, 'dist-ssr');
+const publicDir = path.resolve(projectRoot, 'public');
 
 const BASE_URL = 'https://drakzittau.de';
-
-const ROUTES = [
-  {
-    path: '/',
-    title: 'Mittelalter-Restaurant & Taverne in Zittau | Drachen Taverne',
-    description:
-      'Erlebe die Drachen Taverne in Zittau: Deftige Speisen, süffiger Met und authentische Tavernenatmosphäre im historischen Gewölbe. Jetzt Tisch reservieren!',
-    canonical: `${BASE_URL}/`,
-    ogType: 'restaurant',
-    ogTitle: 'Drachen Taverne – Mittelalter-Restaurant in Zittau',
-    ogDescription:
-      'Deftige Speisen, Met und Tavernenatmosphäre im historischen Gewölbe von Zittau. Jetzt Tisch reservieren.',
-  },
-  {
-    path: '/speisekarte',
-    title: 'Speisekarte & Deftige Tavernenküche | Drachen Taverne Zittau',
-    description:
-      'Die Speisekarte der Drachen Taverne Zittau: Herzhafte Pfannen, saftiger Braten, vegetarische Gaumenfreuden, Met und Biere wie anno dazumal genießen.',
-    canonical: `${BASE_URL}/speisekarte`,
-    ogType: 'restaurant',
-    ogTitle: 'Speisekarte & Tavernenkost – Drachen Taverne Zittau',
-    ogDescription:
-      'Entdecke unsere Speisekarte mit deftigen Hauptgängen, Vorspeisen, Met, Bier und Cocktails im mittelalterlichen Ambiente.',
-  },
-  {
-    path: '/reservierung',
-    title: 'Tisch online reservieren | Drachen Taverne Zittau',
-    description:
-      'Reserviert Euren Tisch in der Drachen Taverne Zittau bequem online. Genießt unvergessliche Abende im historischen Kreuzgewölbe oder im Biergarten.',
-    canonical: `${BASE_URL}/reservierung`,
-    ogType: 'restaurant',
-    ogTitle: 'Tisch reservieren – Drachen Taverne Zittau',
-    ogDescription:
-      'Reserviert Euren Tisch in der Drachen Taverne Zittau online für das historische Gewölbe oder den Biergarten.',
-  },
-  {
-    path: '/galerie',
-    title: 'Galerie & Gewölbe-Impressionen | Drachen Taverne Zittau',
-    description:
-      'Fotogalerie der Drachen Taverne Zittau: Entdeckt urige Tavernenräume, stimmungsvolle Dekorationen, mittelalterliche Feste und historische Gewölbe.',
-    canonical: `${BASE_URL}/galerie`,
-    ogType: 'website',
-    ogTitle: 'Galerie & Impressionen – Drachen Taverne Zittau',
-    ogDescription:
-      'Bilder und Videos aus der Drachen Taverne Zittau: Gastraum, historisches Gewölbe, Dekoration und Veranstaltungen.',
-  },
-  {
-    path: '/jobs',
-    title: 'Jobs & Tavernen-Zunft Karriere | Drachen Taverne Zittau',
-    description:
-      'Werde Teil unserer Tavernen-Zunft! Aktuelle Stellenangebote für Servicekräfte, Küchenhilfen und Köche in der Drachen Taverne Zittau. Jetzt bewerben.',
-    canonical: `${BASE_URL}/jobs`,
-    ogType: 'website',
-    ogTitle: 'Karriere & Jobs – Drachen Taverne Zittau',
-    ogDescription:
-      'Offene Stellen in der Drachen Taverne Zittau: Werdet Teil unserer Tavernen-Zunft in Service und Küche.',
-  },
-  {
-    path: '/impressum',
-    title: 'Impressum & Kontakt | Drachen Taverne Zittau',
-    description:
-      'Impressum und rechtliche Anbieterkennzeichnung der Drachen Taverne in Zittau: Kontaktdaten, Anschrift, Vertretungsberechtigte und rechtliche Angaben.',
-    canonical: `${BASE_URL}/impressum`,
-    ogType: 'website',
-    ogTitle: 'Impressum – Drachen Taverne Zittau',
-    ogDescription:
-      'Impressum und Anbieterkennzeichnung der Drachen Taverne Zittau gemäß § 5 TMG.',
-  },
-  {
-    path: '/datenschutz',
-    title: 'Datenschutzerklärung & DSGVO | Drachen Taverne Zittau',
-    description:
-      'Datenschutzerklärung der Drachen Taverne Zittau: Detaillierte Informationen über die Erhebung, Verarbeitung und Nutzung personenbezogener Daten nach DSGVO.',
-    canonical: `${BASE_URL}/datenschutz`,
-    ogType: 'website',
-    ogTitle: 'Datenschutzerklärung – Drachen Taverne Zittau',
-    ogDescription:
-      'Datenschutzerklärung der Drachen Taverne Zittau nach Vorgaben der DSGVO.',
-  },
-  {
-    path: '/404',
-    title: 'Seite nicht gefunden (404) | Drachen Taverne Zittau',
-    description:
-      'Die gesuchte Seite der Drachen Taverne Zittau konnte leider nicht gefunden werden. Kehre hier zurück zu unserer Startseite oder zur Speisekarte.',
-    canonical: `${BASE_URL}/404`,
-    ogType: 'website',
-    ogTitle: '404 - Seite nicht gefunden – Drachen Taverne Zittau',
-    ogDescription: 'Diese Seite existiert nicht. Zurück zur Drachen Taverne Zittau.',
-  },
-];
+const OG_IMAGE_URL = `${BASE_URL}/og-drachen-taverne-zittau.jpg`;
 
 function escapeHtml(str) {
-  return str
+  return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
 
 function escapeAttr(str) {
-  return str
+  return String(str)
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 }
 
-function prerenderRoute(templateHtml, route) {
+function loadJsonIfExists(filePath, fallbackPath) {
+  for (const candidate of [filePath, fallbackPath].filter(Boolean)) {
+    if (fs.existsSync(candidate)) {
+      try {
+        return JSON.parse(fs.readFileSync(candidate, 'utf8'));
+      } catch (err) {
+        console.warn(`[prerender] Warning: Could not parse ${candidate}:`, err.message);
+      }
+    }
+  }
+  return undefined;
+}
+
+function replaceMetaTag(html, attr, key, content) {
+  const escaped = escapeAttr(content);
+  const regex = new RegExp(
+    `<meta\\s+[^>]*${attr}="${key}"[^>]*>`,
+    'i'
+  );
+  const replacement = `<meta ${attr}="${key}" content="${escaped}" />`;
+  if (regex.test(html)) {
+    return html.replace(regex, replacement);
+  }
+  return html.replace('</head>', `    ${replacement}\n  </head>`);
+}
+
+function applySeoToTemplate(templateHtml, routePath, rendered) {
   let html = templateHtml;
+  const { html: appHtml, meta, jsonLd } = rendered;
 
-  // 1. Title
+  // 1. Inject rendered React DOM into #root
+  const rootPattern = /<div\s+id="root"\s*><\/div>/i;
+  if (!rootPattern.test(html)) {
+    throw new Error(`[prerender] Could not find <div id="root"></div> in dist/index.html for ${routePath}`);
+  }
+  html = html.replace(rootPattern, `<div id="root">${appHtml}</div>`);
+
+  // 2. Title
   html = html.replace(
-    /<title>.*?<\/title>/is,
-    `<title>${escapeHtml(route.title)}</title>`
+    /<title>[\s\S]*?<\/title>/i,
+    `<title>${escapeHtml(meta.title)}</title>`
   );
 
-  // 2. Meta description
-  if (html.includes('name="description"')) {
+  // 3. Core SEO meta tags
+  html = replaceMetaTag(html, 'name', 'description', meta.description);
+  html = replaceMetaTag(html, 'name', 'robots', meta.robots || 'index, follow');
+
+  // 4. Canonical link
+  if (/<link\s+rel="canonical"[^>]*>/i.test(html)) {
     html = html.replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="description" content="${escapeAttr(route.description)}" />`
+      /<link\s+rel="canonical"[^>]*>/i,
+      `<link rel="canonical" href="${meta.canonical}" />`
     );
+  } else {
+    html = html.replace('</head>', `    <link rel="canonical" href="${meta.canonical}" />\n  </head>`);
   }
 
-  // 3. Canonical link
-  if (html.includes('rel="canonical"')) {
-    html = html.replace(
-      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-      `<link rel="canonical" href="${route.canonical}" />`
-    );
+  // 5. OpenGraph & Twitter tags
+  html = replaceMetaTag(html, 'property', 'og:type', meta.ogType || 'website');
+  html = replaceMetaTag(html, 'property', 'og:title', meta.ogTitle || meta.title);
+  html = replaceMetaTag(html, 'property', 'og:description', meta.ogDescription || meta.description);
+  html = replaceMetaTag(html, 'property', 'og:url', meta.canonical);
+  html = replaceMetaTag(html, 'property', 'og:image', OG_IMAGE_URL);
+  html = replaceMetaTag(html, 'name', 'twitter:title', meta.ogTitle || meta.title);
+  html = replaceMetaTag(html, 'name', 'twitter:description', meta.ogDescription || meta.description);
+  html = replaceMetaTag(html, 'name', 'twitter:image', OG_IMAGE_URL);
+
+  // 6. Structured Data JSON-LD
+  const ldScript = `<script id="structured-data-ldjson" type="application/ld+json">\n${jsonLd}\n    </script>`;
+  if (html.includes('<!--SSR_JSONLD-->')) {
+    html = html.replace('<!--SSR_JSONLD-->', ldScript);
+  } else {
+    html = html.replace('</head>', `    ${ldScript}\n  </head>`);
   }
-
-  // 4. OpenGraph tags
-  html = html.replace(
-    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:title" content="${escapeAttr(route.ogTitle || route.title)}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:description" content="${escapeAttr(route.ogDescription || route.description)}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:url" content="${route.canonical}" />`
-  );
-  html = html.replace(
-    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:type" content="${route.ogType}" />`
-  );
-
-  // 5. Twitter tags
-  html = html.replace(
-    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:title" content="${escapeAttr(route.ogTitle || route.title)}" />`
-  );
-  html = html.replace(
-    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:description" content="${escapeAttr(route.ogDescription || route.description)}" />`
-  );
 
   return html;
 }
 
-function run() {
+function verifyAssetReferences(html, routePath) {
+  const assetRefs = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
+  const missing = [];
+  for (const ref of assetRefs) {
+    const cleanRef = decodeURIComponent(ref.split('?')[0]).replace(/^\/+/, '');
+    const fullPath = path.join(distDir, cleanRef);
+    if (!fs.existsSync(fullPath)) {
+      missing.push(ref);
+    }
+  }
+  if (missing.length > 0) {
+    throw new Error(
+      `[prerender] Asset hash mismatch on route ${routePath}! Missing in dist/: ${missing.join(', ')}`
+    );
+  }
+}
+
+function writeSitemap(routePaths) {
+  const today = new Date().toISOString().slice(0, 10);
+  const priorityMap = {
+    '/': { priority: '1.0', changefreq: 'weekly' },
+    '/speisekarte': { priority: '0.9', changefreq: 'weekly' },
+    '/reservierung': { priority: '0.9', changefreq: 'weekly' },
+    '/galerie': { priority: '0.8', changefreq: 'monthly' },
+    '/jobs': { priority: '0.7', changefreq: 'monthly' },
+    '/impressum': { priority: '0.3', changefreq: 'yearly' },
+    '/datenschutz': { priority: '0.3', changefreq: 'yearly' },
+  };
+
+  const urlEntries = routePaths
+    .filter((p) => p !== '/404')
+    .map((routePath) => {
+      const cfg = priorityMap[routePath] || { priority: '0.5', changefreq: 'monthly' };
+      const loc = routePath === '/' ? `${BASE_URL}/` : `${BASE_URL}${routePath}`;
+      return [
+        '  <url>',
+        `    <loc>${loc}</loc>`,
+        `    <lastmod>${today}</lastmod>`,
+        `    <changefreq>${cfg.changefreq}</changefreq>`,
+        `    <priority>${cfg.priority}</priority>`,
+        '  </url>',
+      ].join('\n');
+    })
+    .join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`;
+
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xml, 'utf8');
+  fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), xml, 'utf8');
+  console.log(`[prerender]  ✓ Updated sitemap.xml (lastmod: ${today})`);
+}
+
+async function run() {
   const indexHtmlPath = path.join(distDir, 'index.html');
+  const ssrEntryPath = path.join(ssrDir, 'entry-server.js');
 
   if (!fs.existsSync(indexHtmlPath)) {
     console.error(`[prerender] Error: Template file not found: ${indexHtmlPath}`);
-    console.error('[prerender] Please run "vite build" before running prerender.');
+    process.exit(1);
+  }
+  if (!fs.existsSync(ssrEntryPath)) {
+    console.error(`[prerender] Error: SSR bundle not found: ${ssrEntryPath}`);
     process.exit(1);
   }
 
   const baseTemplate = fs.readFileSync(indexHtmlPath, 'utf8');
-  console.log('[prerender] Starting static HTML generation for all routes...');
+  const ssrModule = await import(pathToFileURL(ssrEntryPath).href);
+  const { renderRoute, PRERENDER_ROUTES } = ssrModule;
+
+  const menuData = loadJsonIfExists(
+    path.join(publicDir, 'speisekarte.json'),
+    path.join(publicDir, 'speisekarte.default.json')
+  );
+  const angebote = loadJsonIfExists(path.join(publicDir, 'angebote.json'));
+
+  console.log('[prerender] Starting full SSG prerendering for all routes...');
 
   let generatedCount = 0;
 
-  for (const route of ROUTES) {
-    const rendered = prerenderRoute(baseTemplate, route);
+  for (const routePath of PRERENDER_ROUTES) {
+    const rendered = renderRoute(routePath, { menuData, angebote });
+    const fullHtml = applySeoToTemplate(baseTemplate, routePath, rendered);
+
+    verifyAssetReferences(fullHtml, routePath);
 
     let targetFile;
-    if (route.path === '/') {
+    if (routePath === '/') {
       targetFile = indexHtmlPath;
-    } else if (route.path === '/404') {
+    } else if (routePath === '/404') {
       targetFile = path.join(distDir, '404.html');
     } else {
-      const cleanSubDir = route.path.replace(/^\/+/, '');
-      const routeDir = path.join(distDir, cleanSubDir);
-      if (!fs.existsSync(routeDir)) {
-        fs.mkdirSync(routeDir, { recursive: true });
-      }
-      targetFile = path.join(routeDir, 'index.html');
+      const slug = routePath.replace(/^\/+|\/+$/g, '');
+      targetFile = path.join(distDir, `${slug}.html`);
     }
 
-    fs.writeFileSync(targetFile, rendered, 'utf8');
-    console.log(`[prerender]  ✓ ${route.path.padEnd(16)} -> ${path.relative(distDir, targetFile)}`);
+    fs.writeFileSync(targetFile, fullHtml, 'utf8');
+    console.log(
+      `[prerender]  ✓ ${routePath.padEnd(16)} -> ${path.relative(distDir, targetFile)} (${(Buffer.byteLength(fullHtml, 'utf8') / 1024).toFixed(1)} KB)`
+    );
     generatedCount++;
   }
 
-  console.log(`[prerender] Finished! Generated ${generatedCount} static pages with SEO & Sitelink tags.`);
+  writeSitemap(PRERENDER_ROUTES);
+
+  // Clean up temporary SSR bundle so it is never deployed
+  if (fs.existsSync(ssrDir)) {
+    fs.rmSync(ssrDir, { recursive: true, force: true });
+    console.log('[prerender]  ✓ Cleaned up dist-ssr/');
+  }
+
+  console.log(`[prerender] Finished! Generated ${generatedCount} full SSG HTML pages.`);
 }
 
-run();
-
+run().catch((err) => {
+  console.error('[prerender] Fatal error:', err);
+  process.exit(1);
+});

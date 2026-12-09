@@ -18,12 +18,18 @@ import { CookieBanner } from './components/ConsentNotice';
 import BackgroundMusic from './components/BackgroundMusic';
 import StructuredData from './components/StructuredData';
 import { CookieProvider } from './context/CookieContext';
-import { Screen } from './types';
-import { SCREEN_PATHS, SCREEN_META, screenFromPath } from './routes';
+import { Screen, SpeisekarteData, WochenangebotItem } from './types';
+import { SCREEN_PATHS, SCREEN_META, OG_IMAGE_URL, screenFromPath } from './routes';
 
-export default function App() {
+export interface AppProps {
+  initialPath?: string;
+  initialMenuData?: SpeisekarteData;
+  initialAngebote?: WochenangebotItem[];
+}
+
+export default function App({ initialPath, initialMenuData, initialAngebote }: AppProps = {}) {
   const [currentScreen, setCurrentScreen] = useState<Screen>(() =>
-    screenFromPath(window.location.pathname),
+    screenFromPath(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')),
   );
   const [initialReserveNotes, setInitialReserveNotes] = useState<string | undefined>(undefined);
   const [initialReserveDate, setInitialReserveDate] = useState<string | undefined>(undefined);
@@ -70,12 +76,15 @@ export default function App() {
     };
 
     setOrCreateMeta('name', 'description', meta.description);
+    setOrCreateMeta('name', 'robots', meta.robots);
     setOrCreateMeta('property', 'og:title', meta.ogTitle || meta.title);
     setOrCreateMeta('property', 'og:description', meta.ogDescription || meta.description);
     setOrCreateMeta('property', 'og:url', meta.canonical);
     setOrCreateMeta('property', 'og:type', meta.ogType);
+    setOrCreateMeta('property', 'og:image', OG_IMAGE_URL);
     setOrCreateMeta('name', 'twitter:title', meta.ogTitle || meta.title);
     setOrCreateMeta('name', 'twitter:description', meta.ogDescription || meta.description);
+    setOrCreateMeta('name', 'twitter:image', OG_IMAGE_URL);
 
     let canonicalTag = document.querySelector('link[rel="canonical"]');
     if (!canonicalTag) {
@@ -83,9 +92,7 @@ export default function App() {
       canonicalTag.setAttribute('rel', 'canonical');
       document.head.appendChild(canonicalTag);
     }
-    if (currentScreen !== Screen.NOT_FOUND) {
-      canonicalTag.setAttribute('href', meta.canonical);
-    }
+    canonicalTag.setAttribute('href', meta.canonical);
   }, [currentScreen]);
 
   const handleClearNotes = () => {
@@ -100,7 +107,7 @@ export default function App() {
     <CookieProvider>
       <div id="app-root" className="min-h-screen flex flex-col bg-void-black text-cream-parchment font-serif selection:bg-gold-primary selection:text-void-black">
         {/* Schema.org / JSON-LD Structured Data for Sitelinks & Search Engines */}
-        <StructuredData />
+        <StructuredData currentScreen={currentScreen} menuData={initialMenuData} />
 
         {/* Headless looping tavern ambience — no visible controls, renders nothing */}
         <BackgroundMusic />
@@ -118,7 +125,11 @@ export default function App() {
           )}
 
           {currentScreen === Screen.MENU && (
-            <MenuView onNavigate={handleNavigate} />
+            <MenuView
+              onNavigate={handleNavigate}
+              initialMenuData={initialMenuData}
+              initialAngebote={initialAngebote}
+            />
           )}
 
           {currentScreen === Screen.GALLERY && (

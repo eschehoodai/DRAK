@@ -142,7 +142,8 @@ export function isTavernOpen(date: Date = new Date()): boolean {
  * updating every 60 seconds.
  */
 export function useIsTavernOpen(): boolean {
-  const [isOpen, setIsOpen] = useState<boolean>(() => isTavernOpen());
+  // Deterministic initial state for SSR/hydration parity; live time check runs in useEffect
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
   useEffect(() => {
     const checkStatus = () => {
@@ -222,7 +223,10 @@ export function getTavernStatusInfo(date: Date = new Date()): TavernStatusInfo {
 }
 
 export function useTavernStatus(): TavernStatusInfo {
-  const [status, setStatus] = useState<TavernStatusInfo>(() => getTavernStatusInfo());
+  const [status, setStatus] = useState<TavernStatusInfo>({
+    isOpen: false,
+    statusBadgeText: 'Öffnungszeiten im Überblick',
+  });
 
   useEffect(() => {
     const check = () => setStatus(getTavernStatusInfo());

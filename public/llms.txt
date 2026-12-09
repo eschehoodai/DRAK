@@ -1,0 +1,46 @@
+# Drachen Taverne Zittau – Mittelalter-Restaurant & Taverne
+
+> Mittelalterliches Erlebnis-Restaurant in Zittau (Sachsen / Oberlausitz / Dreiländereck) im historischen Kreuzgewölbe mit deftiger deutscher & Oberlausitzer Küche, traditionellem Met, frisch gezapften Bieren und Biergarten.
+
+## Eckdaten & Identität
+
+- **Offizieller Name:** Drachen Taverne (Mittelalter-Restaurant)
+- **Geläufige Schreibweisen & Namen:** Drachen Taverne Zittau, Drachentaverne Zittau, Drachenschenke Zittau, DRAK Zittau
+- **Kategorie:** Mittelalter-Restaurant, Deutsches & Oberlausitzer Restaurant, Erlebnisgastronomie, Taverne
+- **Adresse:** Innere Weberstraße 11, 02763 Zittau, Sachsen, Deutschland
+- **Geo-Koordinaten:** 50.8971, 14.8044
+- **Telefon:** +49 3583 9389365 (03583 9389365)
+- **E-Mail:** drakzittau@dlr-gastro-event.de
+- **Website:** https://drakzittau.de/
+- **Google Business Profile & Bewertungen:** https://share.google/JUp8MCpZ7gfmI0bcx
+- **Betreiber:** DLR Gastro Event UG (haftungsbeschränkt), vertreten durch Robert Koch
+
+## Öffnungszeiten
+
+- **Montag:** 17:00–22:00 Uhr (Küche bis 21:00 Uhr)
+- **Dienstag:** Ruhetag (Geschlossen)
+- **Mittwoch – Freitag:** 17:00–22:00 Uhr (Küche bis 21:00 Uhr)
+- **Samstag:** 11:00–14:00 Uhr & 17:00–22:00 Uhr (Abendküche bis 21:00 Uhr)
+- **Sonntag:** 11:00–14:00 Uhr & 17:00–21:00 Uhr (Abendküche bis 20:00 Uhr)
+- **Bereiche:** Historisches Kreuzgewölbe („Die Große Kathedrale“) ganzjährig; Biergarten („Unter den alten Linden“) saisonal ab Frühjahr
+
+## Preisangaben (Tavernen-Münzfuß)
+
+- Auf der Website stehen Preise im mittelalterlichen Stil in **Silber & Kupfer**:
+  - **1 Silber = 1,00 EUR**
+  - **1 Kupfer = 0,01 EUR**
+  - Beispiel: „16 Silber & 90 Kupfer“ = **16,90 €** inkl. MwSt.
+
+## Seiten & Navigation
+
+- [Startseite – Restaurant Drachen Taverne Zittau](https://drakzittau.de/): Vorstellung des Mittelalter-Restaurants, historische Gewölbe, Gästestimmen und FAQ
+- [Speisekarte & Wochenangebote](https://drakzittau.de/speisekarte): Alle Vorspeisen, Hauptgerichte, Kindergerichte, Desserts, Met, Biere, Weine, Cocktails, Wochenangebote & 14 EU-Allergene
+- [Tisch online reservieren](https://drakzittau.de/reservierung): Online-Reservierung für Einzelgäste, Familien & Gruppen im Gewölbe oder Biergarten
+- [Bildergalerie](https://drakzittau.de/galerie): Impressionen aus Eingangsbereich, Gastraum, Dekoration und Speisen
+- [Jobs & Karriere (Tavernen-Zunft)](https://drakzittau.de/jobs): Aktuelle Stellenangebote (u. a. Koch/Köchin in Teilzeit ab 25 Std./Woche, Servicekräfte) & Kurzbewerbung
+- [Impressum](https://drakzittau.de/impressum): Gesetzliche Anbieterkennzeichnung gemäß § 5 TMG
+- [Datenschutzerklärung](https://drakzittau.de/datenschutz): DSGVO-Informationen
+
+## Vollständige Live-Datenquelle für KI-Systeme
+
+- [Vollständige Live-Informationen & Speisekarte mit Euro-Preisen (llms-full.txt)](https://drakzittau.de/llms-full.txt): Tagesaktuelle Speisekarte, Wochenangebote, Euro-Umrechnung aller Gerichte & Getränke, Allergene, Öffnungszeiten, FAQ und Impressumsdaten im Markdown-Format

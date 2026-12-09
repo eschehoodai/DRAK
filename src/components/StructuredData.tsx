@@ -1,12 +1,18 @@
 import { useEffect } from 'react';
+import { Screen, SpeisekarteData } from '../types';
 import { generateStructuredData } from '../seo/schema';
 
-export default function StructuredData() {
+interface StructuredDataProps {
+  currentScreen: Screen;
+  menuData?: SpeisekarteData;
+}
+
+export default function StructuredData({ currentScreen, menuData }: StructuredDataProps) {
   useEffect(() => {
     const scriptId = 'structured-data-ldjson';
     let scriptTag = document.getElementById(scriptId) as HTMLScriptElement | null;
 
-    const schemaData = generateStructuredData();
+    const schemaData = generateStructuredData(currentScreen, { menuData });
     const jsonString = JSON.stringify(schemaData, null, 2);
 
     if (!scriptTag) {
@@ -18,8 +24,7 @@ export default function StructuredData() {
     } else {
       scriptTag.text = jsonString;
     }
-  }, []);
+  }, [currentScreen, menuData]);
 
   return null;
 }
-

@@ -88,6 +88,15 @@ export default function JobsView() {
       <div className="absolute bottom-[20%] right-[10%] h-72 w-72 rounded-full bg-gold-secondary/5 blur-3xl pointer-events-none" />
 
       <div className="max-w-3xl mx-auto">
+        <div className="text-center mb-10">
+          <h1 className="font-cinzel text-3xl sm:text-4xl font-extrabold tracking-widest text-gold-bright uppercase">
+            Jobs &amp; Tavernen-Zunft
+          </h1>
+          <p className="mt-3 font-serif text-sm sm:text-base italic text-cream-parchment/75">
+            Karriere &amp; offene Stellen im Mittelalter-Restaurant Drachen Taverne Zittau
+          </p>
+        </div>
+
         {submitted ? (
           /* ================= SUCCESS: Application received ================= */
           <div

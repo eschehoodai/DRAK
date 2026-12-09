@@ -1,8 +1,9 @@
 import { Screen } from './types';
 
 export const BASE_URL = 'https://drakzittau.de';
+export const OG_IMAGE_URL = `${BASE_URL}/og-drachen-taverne-zittau.jpg`;
 
-/** URL-Pfad je Ansicht. Muss mit public/sitemap.xml übereinstimmen. */
+/** URL-Pfad je Ansicht. Muss mit public/sitemap.xml und scripts/prerender.mjs übereinstimmen. */
 export const SCREEN_PATHS: Record<Screen, string> = {
   [Screen.HOME]: '/',
   [Screen.MENU]: '/speisekarte',
@@ -19,116 +20,132 @@ export interface RouteMeta {
   description: string;
   ogTitle: string;
   ogDescription: string;
-  ogType: 'website' | 'restaurant';
+  ogType: 'website';
   canonical: string;
+  robots: string;
+  breadcrumbLabel: string;
   navLabel: string;
   navTooltip: string;
 }
 
 /**
- * Titel und Meta-Description je Ansicht (für SEO).
- * Schema: [Seiten-Thema] | [Firmen-/Markenname]
- * Description: prägnant 140–160 Zeichen.
+ * Zentrale Single Source of Truth für Titel, Meta-Description, Canonical,
+ * Robots-Direktive und OpenGraph je Ansicht (SEO + GEO).
  */
 export const SCREEN_META: Record<Screen, RouteMeta> = {
   [Screen.HOME]: {
-    title: 'Mittelalter-Restaurant & Taverne in Zittau | Drachen Taverne',
+    title: 'Drachen Taverne Zittau – Mittelalter-Restaurant & Taverne',
     description:
-      'Erlebe die Drachen Taverne in Zittau: Deftige Speisen, süffiger Met und authentische Tavernenatmosphäre im historischen Gewölbe. Jetzt Tisch reservieren!',
-    ogTitle: 'Drachen Taverne – Mittelalter-Restaurant in Zittau',
+      'Mittelalter-Restaurant Drachen Taverne in Zittau (Innere Weberstraße 11): Deftige Oberlausitzer Küche, süffiger Met und historisches Gewölbe. Jetzt Tisch reservieren!',
+    ogTitle: 'Drachen Taverne Zittau – Mittelalter-Restaurant & Taverne',
     ogDescription:
-      'Deftige Speisen, Met und Tavernenatmosphäre im historischen Gewölbe von Zittau. Jetzt Tisch reservieren.',
-    ogType: 'restaurant',
+      'Deftige Oberlausitzer Speisen, Met und authentische Restaurant-Atmosphäre im historischen Gewölbe von Zittau. Jetzt Tisch reservieren!',
+    ogType: 'website',
     canonical: `${BASE_URL}/`,
+    robots: 'index, follow',
+    breadcrumbLabel: 'Startseite',
     navLabel: 'Startseite',
-    navTooltip: 'Startseite – Mittelalterliches Restaurant Drachen Taverne Zittau',
+    navTooltip: 'Startseite – Mittelalter-Restaurant Drachen Taverne Zittau',
   },
   [Screen.MENU]: {
-    title: 'Speisekarte & Deftige Tavernenküche | Drachen Taverne Zittau',
+    title: 'Speisekarte – Mittelalter-Restaurant Drachen Taverne Zittau',
     description:
-      'Die Speisekarte der Drachen Taverne Zittau: Herzhafte Pfannen, saftiger Braten, vegetarische Gaumenfreuden, Met und Biere wie anno dazumal genießen.',
-    ogTitle: 'Speisekarte & Tavernenkost – Drachen Taverne Zittau',
+      'Speisekarte des Restaurants Drachen Taverne Zittau: Herzhafte Braten, Oberlausitzer Pfannen, vegetarische Gerichte, Kinderteller, Met & Biere mit Preisen.',
+    ogTitle: 'Speisekarte & Wochenangebote – Restaurant Drachen Taverne Zittau',
     ogDescription:
-      'Entdecke unsere Speisekarte mit deftigen Hauptgängen, Vorspeisen, Met, Bier und Cocktails im mittelalterlichen Ambiente.',
-    ogType: 'restaurant',
+      'Entdecke die aktuelle Speisekarte unseres Mittelalter-Restaurants in Zittau: Deftige Hauptgänge, Vorspeisen, Met, Biere und aktuelle Wochenangebote.',
+    ogType: 'website',
     canonical: `${BASE_URL}/speisekarte`,
+    robots: 'index, follow',
+    breadcrumbLabel: 'Speisekarte',
     navLabel: 'Speisen & Trank',
-    navTooltip: 'Speisekarte – Deftige Speisen, Met und Getränke in Zittau',
+    navTooltip: 'Speisekarte – Deftige Speisen, Met und Getränke im Restaurant Zittau',
   },
   [Screen.RESERVE]: {
-    title: 'Tisch online reservieren | Drachen Taverne Zittau',
+    title: 'Tisch reservieren – Restaurant Drachen Taverne Zittau',
     description:
-      'Reserviert Euren Tisch in der Drachen Taverne Zittau bequem online. Genießt unvergessliche Abende im historischen Kreuzgewölbe oder im Biergarten.',
-    ogTitle: 'Tisch reservieren – Drachen Taverne Zittau',
+      'Tisch online reservieren im Mittelalter-Restaurant Drachen Taverne Zittau: Wählt Euren Wunschtermin für das historische Kreuzgewölbe oder den Biergarten.',
+    ogTitle: 'Tisch online reservieren – Restaurant Drachen Taverne Zittau',
     ogDescription:
-      'Reserviert Euren Tisch in der Drachen Taverne Zittau online für das historische Gewölbe oder den Biergarten.',
-    ogType: 'restaurant',
+      'Reserviert Euren Tisch im Restaurant Drachen Taverne Zittau bequem online für das historische Gewölbe oder den Biergarten.',
+    ogType: 'website',
     canonical: `${BASE_URL}/reservierung`,
+    robots: 'index, follow',
+    breadcrumbLabel: 'Tisch reservieren',
     navLabel: 'Reservierung',
-    navTooltip: 'Tisch reservieren – Drachen Taverne Zittau online buchen',
+    navTooltip: 'Tisch reservieren – Restaurant Drachen Taverne Zittau online buchen',
   },
   [Screen.GALLERY]: {
-    title: 'Galerie & Gewölbe-Impressionen | Drachen Taverne Zittau',
+    title: 'Galerie & Gewölbe – Restaurant Drachen Taverne Zittau',
     description:
-      'Fotogalerie der Drachen Taverne Zittau: Entdeckt urige Tavernenräume, stimmungsvolle Dekorationen, mittelalterliche Feste und historische Gewölbe.',
-    ogTitle: 'Galerie & Impressionen – Drachen Taverne Zittau',
+      'Fotogalerie des Mittelalter-Restaurants Drachen Taverne Zittau: Einblicke in das historische Gewölbe, den Gastraum, mittelalterliche Dekoration und Speisen.',
+    ogTitle: 'Galerie & Impressionen – Restaurant Drachen Taverne Zittau',
     ogDescription:
-      'Bilder und Videos aus der Drachen Taverne Zittau: Gastraum, historisches Gewölbe, Dekoration und Veranstaltungen.',
+      'Bilder und Impressionen aus unserem Restaurant in Zittau: Historisches Gewölbe, Gastraum, Dekoration und Tafelfreuden.',
     ogType: 'website',
     canonical: `${BASE_URL}/galerie`,
+    robots: 'index, follow',
+    breadcrumbLabel: 'Galerie',
     navLabel: 'Galerie',
     navTooltip: 'Galerie – Fotos und Impressionen aus dem historischen Gewölbe',
   },
   [Screen.JOBS]: {
-    title: 'Jobs & Tavernen-Zunft Karriere | Drachen Taverne Zittau',
+    title: 'Jobs & Karriere im Restaurant Drachen Taverne Zittau',
     description:
-      'Werde Teil unserer Tavernen-Zunft! Ab Januar suchen wir einen Koch / eine Köchin in Teilzeit (ab 25 Std./Woche) sowie Servicekräfte in der Drachen Taverne Zittau. Jetzt kurz bewerben.',
-    ogTitle: 'Karriere & Jobs – Drachen Taverne Zittau',
+      'Jobs im Restaurant Drachen Taverne Zittau: Wir suchen einen Koch / eine Köchin (m/w/d) in Teilzeit ab 25 Std./Woche sowie Servicekräfte. Jetzt kurz bewerben!',
+    ogTitle: 'Jobs & Tavernen-Zunft – Restaurant Drachen Taverne Zittau',
     ogDescription:
-      'Ab Januar Koch / Köchin in Teilzeit (ab 25 Std./Woche) gesucht! Werdet Teil unserer Tavernen-Zunft in der Drachen Taverne Zittau.',
+      'Koch / Köchin (m/w/d) in Teilzeit ab 25 Std./Woche sowie Servicekräfte gesucht! Werde Teil unseres Restaurants in Zittau.',
     ogType: 'website',
     canonical: `${BASE_URL}/jobs`,
+    robots: 'index, follow',
+    breadcrumbLabel: 'Jobs & Karriere',
     navLabel: 'Zunft (Jobs)',
-    navTooltip: 'Jobs & Karriere – Werde Teil der Tavernen-Zunft in Zittau',
+    navTooltip: 'Jobs & Karriere – Werde Teil des Restaurants Drachen Taverne Zittau',
   },
   [Screen.IMPRESSUM]: {
-    title: 'Impressum & Kontakt | Drachen Taverne Zittau',
+    title: 'Impressum & Kontakt | Restaurant Drachen Taverne Zittau',
     description:
-      'Impressum und rechtliche Anbieterkennzeichnung der Drachen Taverne in Zittau: Kontaktdaten, Anschrift, Vertretungsberechtigte und rechtliche Angaben.',
-    ogTitle: 'Impressum – Drachen Taverne Zittau',
+      'Impressum und Anbieterkennzeichnung des Restaurants Drachen Taverne Zittau (DLR Gastro Event UG): Anschrift Innere Weberstraße 11, Telefon und Handelsregister.',
+    ogTitle: 'Impressum – Restaurant Drachen Taverne Zittau',
     ogDescription:
-      'Impressum und Anbieterkennzeichnung der Drachen Taverne Zittau gemäß § 5 TMG.',
+      'Impressum und Anbieterkennzeichnung der Drachen Taverne Zittau (DLR Gastro Event UG) gemäß § 5 TMG.',
     ogType: 'website',
     canonical: `${BASE_URL}/impressum`,
+    robots: 'index, follow',
+    breadcrumbLabel: 'Impressum',
     navLabel: 'Impressum',
     navTooltip: 'Impressum & Anbieterkennzeichnung – Drachen Taverne Zittau',
   },
   [Screen.DATENSCHUTZ]: {
     title: 'Datenschutzerklärung & DSGVO | Drachen Taverne Zittau',
     description:
-      'Datenschutzerklärung der Drachen Taverne Zittau: Detaillierte Informationen über die Erhebung, Verarbeitung und Nutzung personenbezogener Daten nach DSGVO.',
+      'Datenschutzerklärung des Restaurants Drachen Taverne Zittau: Informationen zur DSGVO-konformen Verarbeitung personenbezogener Daten bei Reservierung und Website-Nutzung.',
     ogTitle: 'Datenschutzerklärung – Drachen Taverne Zittau',
     ogDescription:
       'Datenschutzerklärung der Drachen Taverne Zittau nach Vorgaben der DSGVO.',
     ogType: 'website',
     canonical: `${BASE_URL}/datenschutz`,
+    robots: 'index, follow',
+    breadcrumbLabel: 'Datenschutz',
     navLabel: 'Datenschutz',
     navTooltip: 'Datenschutzerklärung & Datenschutzinformationen nach DSGVO',
   },
   [Screen.NOT_FOUND]: {
     title: 'Seite nicht gefunden (404) | Drachen Taverne Zittau',
     description:
-      'Die gesuchte Seite der Drachen Taverne Zittau konnte leider nicht gefunden werden. Kehre hier zurück zu unserer Startseite oder zur Speisekarte.',
+      'Die gesuchte Seite des Restaurants Drachen Taverne Zittau wurde nicht gefunden. Kehre hier zurück zur Startseite, Speisekarte oder Tischreservierung.',
     ogTitle: '404 - Seite nicht gefunden – Drachen Taverne Zittau',
-    ogDescription: 'Diese Seite existiert nicht. Zurück zur Drachen Taverne Zittau.',
+    ogDescription: 'Diese Seite existiert nicht. Zurück zum Restaurant Drachen Taverne Zittau.',
     ogType: 'website',
     canonical: `${BASE_URL}/404`,
+    robots: 'noindex, follow',
+    breadcrumbLabel: 'Seite nicht gefunden',
     navLabel: '404',
     navTooltip: 'Seite nicht gefunden – Zurück zur Drachen Taverne Zittau',
   },
 };
 
-/** Ermittelt die Ansicht zu einem URL-Pfad; unbekannte Pfade führen zur 404-Ansicht. */
 export function screenFromPath(pathname: string): Screen {
   const clean = pathname.replace(/\/+$/, '') || '/';
   const match = (Object.entries(SCREEN_PATHS) as [Screen, string][]).find(

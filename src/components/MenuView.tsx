@@ -8,8 +8,12 @@ import { Screen, MenuItem, MenuVariant, SpeisekarteData } from '../types';
 import Wochenangebot from './Wochenangebot';
 import { getAllergensFromCodes } from '../utils/allergens';
 
+import { WochenangebotItem } from '../types';
+
 interface MenuViewProps {
   onNavigate: (screen: Screen, initialNotes?: string) => void;
+  initialMenuData?: SpeisekarteData;
+  initialAngebote?: WochenangebotItem[];
 }
 
 /* ============================================================
@@ -587,8 +591,8 @@ function GroupHeading({
  *  MAIN VIEW
  * ============================================================ */
 
-export default function MenuView(_props: MenuViewProps) {
-  const [data, setData] = useState<SpeisekarteData>({
+export default function MenuView({ initialMenuData, initialAngebote }: MenuViewProps) {
+  const [data, setData] = useState<SpeisekarteData>(() => ({
     vorspeisenWarm,
     vorspeisenKalt,
     hauptErwachsene,
@@ -606,7 +610,8 @@ export default function MenuView(_props: MenuViewProps) {
     biere,
     spezialitaeten,
     cocktails,
-  });
+    ...(initialMenuData || {}),
+  }));
 
   useEffect(() => {
     let isMounted = true;
@@ -671,12 +676,15 @@ export default function MenuView(_props: MenuViewProps) {
 
         {/* Immersive Subtitle */}
         <p id="menu-subtitle" className="mx-auto max-w-2xl font-serif text-lg italic text-cream-parchment/80 leading-relaxed">
-          Edle Speisen und kräftige Tränke, zubereitet nach uralten Rezepten aus den tiefsten Gewölben unserer Taverne.
+          Edle Speisen und kräftige Tränke in unserem Mittelalter-Restaurant in Zittau, zubereitet nach uralten Rezepten aus den tiefsten Gewölben unserer Taverne.
+        </p>
+        <p className="mt-3 mx-auto inline-block rounded border border-gold-secondary/30 bg-tavern-dark/60 px-4 py-1.5 font-mono text-[11px] sm:text-xs text-gold-secondary/90 tracking-wide">
+          Tavernen-Münzfuß: 1 Silber = 1,00 € · 1 Kupfer = 0,01 € (alle Preise inkl. gesetzl. MwSt.)
         </p>
       </div>
 
       {/* ================= WOCHENANGEBOT ================= */}
-      <Wochenangebot />
+      <Wochenangebot initialAngebote={initialAngebote} />
 
       {/* ================= VORSPEISEN ================= */}
 

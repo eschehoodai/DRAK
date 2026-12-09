@@ -6,7 +6,8 @@
 import React from 'react';
 import { Screen } from '../types';
 import { SCREEN_PATHS, SCREEN_META } from '../routes';
-import { Phone, Mail, Clock, MapPin } from 'lucide-react';
+import { GOOGLE_BUSINESS_URL } from '../seo/faqData';
+import { Phone, Mail, Clock, MapPin, ExternalLink } from 'lucide-react';
 import { useCookieConsent } from '../context/CookieContext';
 import { trackPhoneCallClick } from '../utils/gtag';
 
@@ -81,6 +82,16 @@ export default function Footer({ onNavigate }: FooterProps) {
                 <div className="font-serif">
                   <p>Innere Weberstraße 11</p>
                   <p className="text-cream-parchment/60">02763 Zittau</p>
+                  <a
+                    href={GOOGLE_BUSINESS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 text-xs text-gold-secondary hover:text-gold-bright hover:underline transition-colors"
+                    title="Drachen Taverne Zittau auf Google Maps & Google Business ansehen"
+                  >
+                    <span>Google Maps &amp; Bewertungen</span>
+                    <ExternalLink className="h-3 w-3 shrink-0" />
+                  </a>
                 </div>
               </li>
             </ul>
