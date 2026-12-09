@@ -47,6 +47,14 @@ export interface Reservation {
   status?: 'confirmed' | 'inquiry' | 'cancelled';
 }
 
+export interface ReservationPrefill {
+  date?: string;
+  time?: string;
+  guests?: number;
+  notes?: string;
+  fromQuickBooking?: boolean;
+}
+
 export type JobPosition = 'Servicekraft' | 'Koch/Köchin';
 
 export interface JobApplication {

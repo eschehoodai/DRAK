@@ -15,10 +15,11 @@ import JobsView from './components/JobsView';
 import DatenschutzView from './components/DatenschutzView';
 import NotFoundView from './components/NotFoundView';
 import { CookieBanner } from './components/ConsentNotice';
+import QuickBookingBar from './components/QuickBookingBar';
 import BackgroundMusic from './components/BackgroundMusic';
 import StructuredData from './components/StructuredData';
 import { CookieProvider } from './context/CookieContext';
-import { Screen, SpeisekarteData, WochenangebotItem } from './types';
+import { ReservationPrefill, Screen, SpeisekarteData, WochenangebotItem } from './types';
 import { SCREEN_PATHS, SCREEN_META, OG_IMAGE_URL, screenFromPath } from './routes';
 
 export interface AppProps {
@@ -31,16 +32,9 @@ export default function App({ initialPath, initialMenuData, initialAngebote }: A
   const [currentScreen, setCurrentScreen] = useState<Screen>(() =>
     screenFromPath(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')),
   );
-  const [initialReserveNotes, setInitialReserveNotes] = useState<string | undefined>(undefined);
-  const [initialReserveDate, setInitialReserveDate] = useState<string | undefined>(undefined);
+  const [reservationPrefill, setReservationPrefill] = useState<ReservationPrefill | undefined>(undefined);
 
-  const handleNavigate = (screen: Screen, notesMsg?: string, dateStr?: string) => {
-    if (notesMsg) {
-      setInitialReserveNotes(notesMsg);
-    }
-    if (dateStr) {
-      setInitialReserveDate(dateStr);
-    }
+  const navigateToScreen = (screen: Screen) => {
     const path = SCREEN_PATHS[screen];
     if (window.location.pathname !== path) {
       window.history.pushState(null, '', path);
@@ -48,6 +42,21 @@ export default function App({ initialPath, initialMenuData, initialAngebote }: A
     setCurrentScreen(screen);
     // Smoothly scroll to the top of the viewport for seamless medieval transition
     window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const handleNavigate = (screen: Screen, notesMsg?: string, dateStr?: string) => {
+    if (notesMsg || dateStr) {
+      setReservationPrefill({
+        notes: notesMsg,
+        date: dateStr,
+      });
+    }
+    navigateToScreen(screen);
+  };
+
+  const handleQuickBook = (prefill: ReservationPrefill) => {
+    setReservationPrefill({ ...prefill, fromQuickBooking: true });
+    navigateToScreen(Screen.RESERVE);
   };
 
   // Browser back/forward buttons
@@ -95,12 +104,8 @@ export default function App({ initialPath, initialMenuData, initialAngebote }: A
     canonicalTag.setAttribute('href', meta.canonical);
   }, [currentScreen]);
 
-  const handleClearNotes = () => {
-    setInitialReserveNotes(undefined);
-  };
-
-  const handleClearDate = () => {
-    setInitialReserveDate(undefined);
+  const handleClearPrefill = () => {
+    setReservationPrefill(undefined);
   };
 
   return (
@@ -142,10 +147,8 @@ export default function App({ initialPath, initialMenuData, initialAngebote }: A
 
           {currentScreen === Screen.RESERVE && (
             <ReservationView
-              initialNotes={initialReserveNotes}
-              onClearNotes={handleClearNotes}
-              initialDate={initialReserveDate}
-              onClearDate={handleClearDate}
+              initialPrefill={reservationPrefill}
+              onClearPrefill={handleClearPrefill}
             />
           )}
 
@@ -164,6 +167,9 @@ export default function App({ initialPath, initialMenuData, initialAngebote }: A
 
         {/* Global Footer */}
         <Footer onNavigate={handleNavigate} />
+
+        {/* Desktop-only Quick Booking Bottom Bar */}
+        <QuickBookingBar currentScreen={currentScreen} onQuickBook={handleQuickBook} />
 
         {/* DSGVO Cookie Banner */}
         <CookieBanner onNavigateDatenschutz={() => handleNavigate(Screen.DATENSCHUTZ)} />

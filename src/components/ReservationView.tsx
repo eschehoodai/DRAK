@@ -3,99 +3,26 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
-import { Screen, Reservation } from '../types';
+import React, { useState, useEffect, useRef } from 'react';
+import { Screen, Reservation, ReservationPrefill } from '../types';
 import { 
   Calendar, User, Mail, Phone, Hourglass, Shield, Search, Sparkles, Trash2,
   ChevronLeft, ChevronRight, Clock, AlertTriangle, Check, X, Copy, ChevronDown, Snowflake
 } from 'lucide-react';
-
-interface ReservationViewProps {
-  initialNotes?: string;
-  onClearNotes?: () => void;
-  initialDate?: string;
-  onClearDate?: () => void;
-}
-
 import { getOpeningHoursForDate, useIsTavernOpen } from '../utils/openingHours';
 import { trackReservationSuccess, trackPhoneCallClick } from '../utils/gtag';
+import {
+  getDayOfWeek,
+  getTimeSlotsForDate,
+  getNextOpenDate,
+  formatGermanDate,
+  formatShortGermanDate,
+} from '../utils/reservationHelpers';
 
-
-/**
- * Format a Date object to YYYY-MM-DD using local time
- */
-const formatYYYYMMDD = (d: Date): string => {
-  const year = d.getFullYear();
-  const month = (d.getMonth() + 1).toString().padStart(2, '0');
-  const day = d.getDate().toString().padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
-
-/**
- * Get weekday index (0 = Sun, 1 = Mon, ... 6 = Sat) from YYYY-MM-DD string
- */
-const getDayOfWeek = (dateStr: string): number => {
-  if (!dateStr) return -1;
-  const parts = dateStr.split('-').map(Number);
-  if (parts.length !== 3) return -1;
-  return new Date(parts[0], parts[1] - 1, parts[2]).getDay();
-};
-
-/**
- * Generate 30-min time slots for given YYYY-MM-DD string (up to kitchen closing, 1 hour before tavern closing)
- */
-const getTimeSlotsForDate = (dateStr: string): string[] => {
-  const config = getOpeningHoursForDate(dateStr);
-  if (!config || !config.isOpen || !config.shifts) return [];
-
-  const slots: string[] = [];
-  for (const shift of config.shifts) {
-    const [openHour, openMin] = shift.open.split(':').map(Number);
-    const [lastHour, lastMin] = shift.lastSlot.split(':').map(Number);
-
-    let currentMin = openHour * 60 + openMin;
-    const endMin = lastHour * 60 + lastMin;
-
-    while (currentMin <= endMin) {
-      const h = Math.floor(currentMin / 60);
-      const m = currentMin % 60;
-      const formatted = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
-      slots.push(formatted);
-      currentMin += 30;
-    }
-  }
-  return slots;
-};
-
-/**
- * Get next open day starting from a given date (defaults to today or tomorrow if today closed)
- */
-const getNextOpenDate = (startDate: Date = new Date()): string => {
-  const d = new Date(startDate);
-  for (let i = 0; i < 7; i++) {
-    if (getOpeningHoursForDate(d)?.isOpen) {
-      return formatYYYYMMDD(d);
-    }
-    d.setDate(d.getDate() + 1);
-  }
-  return formatYYYYMMDD(new Date());
-};
-
-/**
- * Formats YYYY-MM-DD into readable German date string: e.g. "Samstag, 25.07.2026"
- */
-const formatGermanDate = (dateStr: string): string => {
-  if (!dateStr) return '';
-  const parts = dateStr.split('-').map(Number);
-  if (parts.length !== 3) return dateStr;
-  const d = new Date(parts[0], parts[1] - 1, parts[2]);
-  const weekdays = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-  const dayName = weekdays[d.getDay()];
-  const formattedDay = d.getDate().toString().padStart(2, '0');
-  const formattedMonth = (d.getMonth() + 1).toString().padStart(2, '0');
-  return `${dayName}, ${formattedDay}.${formattedMonth}.${d.getFullYear()}`;
-};
-
+interface ReservationViewProps {
+  initialPrefill?: ReservationPrefill;
+  onClearPrefill?: () => void;
+}
 
 /* ================= CUSTOM CALENDAR MODAL COMPONENT ================= */
 interface CustomCalendarModalProps {
@@ -273,25 +200,30 @@ function CustomCalendarModal({ isOpen, onClose, selectedDate, onSelectDate }: Cu
 }
 
 /* ================= MAIN RESERVATION VIEW COMPONENT ================= */
-export default function ReservationView({ initialNotes, onClearNotes, initialDate, onClearDate }: ReservationViewProps) {
+export default function ReservationView({ initialPrefill, onClearPrefill }: ReservationViewProps) {
   const isTavernOpenNow = useIsTavernOpen();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [guests, setGuests] = useState(2);
+  const [guests, setGuests] = useState(() => initialPrefill?.guests ?? 2);
   const isInquiry = guests >= 11;
   const isLargeGroup = guests >= 20;
   
   // Deterministic initial date for SSR/hydration; client sets next open day in useEffect
-  const [date, setDate] = useState(() => initialDate || '');
+  const [date, setDate] = useState(() => initialPrefill?.date || '');
 
   useEffect(() => {
-    if (!date && !initialDate) {
+    if (!date && !initialPrefill?.date) {
       setDate(getNextOpenDate(new Date()));
     }
-  }, [date, initialDate]);
-  const [time, setTime] = useState('18:00');
+  }, [date, initialPrefill?.date]);
+  const [time, setTime] = useState(() => initialPrefill?.time || '18:00');
   const [vault, setVault] = useState('Die Grosse Kathedrale');
-  const [notes, setNotes] = useState(initialNotes || '');
+  const [notes, setNotes] = useState(() => initialPrefill?.notes || '');
+  const [prefillBanner, setPrefillBanner] = useState<{ date: string; time: string; guests: number } | null>(() =>
+    initialPrefill?.fromQuickBooking && initialPrefill.date && initialPrefill.time
+      ? { date: initialPrefill.date, time: initialPrefill.time, guests: initialPrefill.guests ?? 2 }
+      : null,
+  );
   
   // Custom Calendar Modal state
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
@@ -327,19 +259,27 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
   }
 
   const [availability, setAvailability] = useState<{ [slotTime: string]: SlotInfo }>({});
+  const [availabilityDate, setAvailabilityDate] = useState<string | null>(null);
   const [isLoadingAvailability, setIsLoadingAvailability] = useState(false);
   const [slotNotice, setSlotNotice] = useState<string>('');
   const [isDayFullyBlocked, setIsDayFullyBlocked] = useState(false);
   const [dayBlockedReason, setDayBlockedReason] = useState<string | null>(null);
+  const latestAvailabilityRequestRef = useRef(0);
 
   // Verfügbarkeit für das gewählte Datum vom Server abrufen
   const fetchAvailability = async (targetDate: string) => {
     if (!targetDate) return;
+    const requestId = ++latestAvailabilityRequestRef.current;
     setIsLoadingAvailability(true);
+    setAvailability({});
+    setIsDayFullyBlocked(false);
+    setDayBlockedReason(null);
     try {
       const res = await fetch(`/get-availability.php?date=${encodeURIComponent(targetDate)}`);
+      if (requestId !== latestAvailabilityRequestRef.current) return;
       if (res.ok) {
         const data = await res.json();
+        if (requestId !== latestAvailabilityRequestRef.current) return;
         if (data.success) {
           setAvailability(data.slots || {});
           setIsDayFullyBlocked(Boolean(data.isDayBlocked));
@@ -349,7 +289,10 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
     } catch (err) {
       console.warn('Verfügbarkeitsprüfung fehlgeschlagen (evtl. lokale Entwicklungsumgebung):', err);
     } finally {
-      setIsLoadingAvailability(false);
+      if (requestId === latestAvailabilityRequestRef.current) {
+        setAvailabilityDate(targetDate);
+        setIsLoadingAvailability(false);
+      }
     }
   };
 
@@ -410,6 +353,11 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
       return;
     }
 
+    // Auf Server-Verfügbarkeit für das aktuelle Datum warten, damit eine Vorauswahl nicht vorab verworfen wird
+    if (availabilityDate !== date) {
+      return;
+    }
+
     if (isDayFullyBlocked) {
       setTime('');
       setSlotNotice(
@@ -448,25 +396,43 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
     } else {
       setSlotNotice('');
     }
-  }, [date, guests, availability]);
+  }, [date, guests, availability, availabilityDate, isDayFullyBlocked, dayBlockedReason]);
 
-  // Handle incoming pre-filled notes (e.g. clicked dish from menu or Silvester event)
+  // Handle incoming pre-filled reservation data (QuickBookingBar, MenuView or Silvester event)
   useEffect(() => {
-    if (initialNotes) {
-      setNotes(initialNotes);
-      setActiveTab('create');
-      if (onClearNotes) onClearNotes();
-    }
-  }, [initialNotes]);
+    if (!initialPrefill) return;
 
-  // Handle incoming pre-filled date (e.g. Silvester 31.12.2026)
-  useEffect(() => {
-    if (initialDate) {
-      setDate(initialDate);
-      setActiveTab('create');
-      if (onClearDate) onClearDate();
+    if (initialPrefill.date) {
+      setDate(initialPrefill.date);
     }
-  }, [initialDate]);
+    if (initialPrefill.time) {
+      setTime(initialPrefill.time);
+    }
+    if (typeof initialPrefill.guests === 'number') {
+      setGuests(initialPrefill.guests);
+    }
+    if (initialPrefill.notes !== undefined) {
+      setNotes(initialPrefill.notes);
+    }
+
+    setActiveTab('create');
+    setLastCreated(null);
+
+    if (initialPrefill.fromQuickBooking && initialPrefill.date && initialPrefill.time) {
+      setPrefillBanner({
+        date: initialPrefill.date,
+        time: initialPrefill.time,
+        guests: initialPrefill.guests ?? 2,
+      });
+      requestAnimationFrame(() => {
+        document.getElementById('input-name')?.focus({ preventScroll: true });
+      });
+    }
+
+    if (onClearPrefill) {
+      onClearPrefill();
+    }
+  }, [initialPrefill]);
 
   // Load existing bookings
   useEffect(() => {
@@ -585,6 +551,7 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
     setName('');
     setPhone('');
     setNotes('');
+    setPrefillBanner(null);
 
     // Verfügbarkeit sofort aktualisieren
     if (date) {
@@ -998,6 +965,30 @@ export default function ReservationView({ initialNotes, onClearNotes, initialDat
               )}
 
               <div className="space-y-6">
+                {prefillBanner && (
+                  <div className="flex items-center justify-between gap-3 rounded-sm border border-gold-primary/40 bg-gold-primary/10 px-3.5 py-2.5 text-xs font-serif text-gold-bright">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-3.5 w-3.5 text-gold-primary shrink-0" aria-hidden="true" />
+                      <span>
+                        Vorauswahl übernommen:{' '}
+                        <strong>
+                          {formatShortGermanDate(date || prefillBanner.date)} · {(time || prefillBanner.time)} Uhr ·{' '}
+                          {guests >= 20 ? '20+' : guests} {guests === 1 ? 'Gefährte' : 'Gefährten'}
+                        </strong>{' '}
+                        — nur noch Euren Namen eintragen.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setPrefillBanner(null)}
+                      aria-label="Hinweis schließen"
+                      className="p-0.5 text-gold-secondary/70 hover:text-gold-bright transition-colors cursor-pointer shrink-0"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
+
                 {/* Name & Email inputs */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex flex-col space-y-2">
