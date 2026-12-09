@@ -76,18 +76,18 @@ export const SCREEN_META: Record<Screen, RouteMeta> = {
     navTooltip: 'Tisch reservieren – Restaurant Drachen Taverne Zittau online buchen',
   },
   [Screen.GALLERY]: {
-    title: 'Galerie & Gewölbe – Restaurant Drachen Taverne Zittau',
+    title: 'Bildergalerie & Speisen – Drachen Taverne Zittau',
     description:
-      'Fotogalerie des Mittelalter-Restaurants Drachen Taverne Zittau: Einblicke in das historische Gewölbe, den Gastraum, mittelalterliche Dekoration und Speisen.',
-    ogTitle: 'Galerie & Impressionen – Restaurant Drachen Taverne Zittau',
+      'Bildergalerie der Drachen Taverne Zittau: Historisches Gewölbe, Ritterrüstung, Sächsisches Feuerfleisch, Steaks, Rustikalplatte & gesellige Festtafeln.',
+    ogTitle: 'Bildergalerie & Speisen – Restaurant Drachen Taverne Zittau',
     ogDescription:
-      'Bilder und Impressionen aus unserem Restaurant in Zittau: Historisches Gewölbe, Gastraum, Dekoration und Tafelfreuden.',
+      'Eindrücke aus der Drachen Taverne Zittau: Gewölbe & Ritterrüstung, deftige Steaks, Feuerfleisch, Rustikalplatte und herzliche Gastfreundschaft.',
     ogType: 'website',
     canonical: `${BASE_URL}/galerie`,
     robots: 'index, follow',
     breadcrumbLabel: 'Galerie',
     navLabel: 'Galerie',
-    navTooltip: 'Galerie – Fotos und Impressionen aus dem historischen Gewölbe',
+    navTooltip: 'Galerie – Fotos von Gewölbe, Speisen und Festtafeln in Zittau',
   },
   [Screen.JOBS]: {
     title: 'Jobs & Karriere im Restaurant Drachen Taverne Zittau',

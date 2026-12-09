@@ -2,6 +2,7 @@ import { MenuItem, Screen, SpeisekarteData } from '../types';
 import { BASE_URL, OG_IMAGE_URL, SCREEN_META, SCREEN_PATHS } from '../routes';
 import { SPECIAL_OPENING_HOURS } from '../utils/openingHours';
 import { GOOGLE_BUSINESS_URL, HOME_FAQ_ITEMS, parseTavernPriceToEur } from './faqData';
+import { GALLERY_IMAGES } from '../data/galleryData';
 
 export { BASE_URL };
 
@@ -396,16 +397,33 @@ export function generateStructuredData(
     });
   }
 
-  // Galerie: ImageGallery-Metadaten
+  // Galerie: ImageGallery-Metadaten inkl. aller 19 ImageObject-Einträge
   if (screen === Screen.GALLERY) {
+    const galleryImagesSchema = GALLERY_IMAGES.map((img, index) => ({
+      '@type': 'ImageObject',
+      '@id': `${BASE_URL}${SCREEN_PATHS[Screen.GALLERY]}#image-${img.id}`,
+      name: img.title,
+      caption: img.caption,
+      description: img.alt,
+      contentUrl: img.src.startsWith('http') ? img.src : `${BASE_URL}${img.src}`,
+      encodingFormat: 'image/webp',
+      width: img.width,
+      height: img.height,
+      inLanguage: 'de-DE',
+      representativeOfPage: index === 0,
+    }));
+
     graph.push({
       '@type': 'ImageGallery',
       '@id': `${BASE_URL}${SCREEN_PATHS[Screen.GALLERY]}#gallery`,
       name: 'Bildergalerie – Mittelalter-Restaurant Drachen Taverne Zittau',
       description:
-        'Fotogalerie mit Einblicken in das historische Kreuzgewölbe, den Eingangsbereich, den Gastraum, mittelalterliche Dekoration und Gerichte der Drachen Taverne in Zittau.',
+        'Fotogalerie mit Einblicken in das historische Kreuzgewölbe, Ritterrüstung, mittelalterliche Dekoration, Sächsisches Feuerfleisch, Steaks, Rustikalplatte und gesellige Festtafeln in Zittau.',
       url: `${BASE_URL}${SCREEN_PATHS[Screen.GALLERY]}`,
       about: { '@id': `${BASE_URL}/#restaurant` },
+      numberOfItems: GALLERY_IMAGES.length,
+      associatedMedia: galleryImagesSchema,
+      image: galleryImagesSchema,
     });
   }
 

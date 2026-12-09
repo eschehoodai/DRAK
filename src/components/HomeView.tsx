@@ -5,7 +5,7 @@ import { useIsTavernOpen } from '../utils/openingHours';
 import { trackPhoneCallClick } from '../utils/gtag';
 import { SCREEN_PATHS } from '../routes';
 import { GOOGLE_BUSINESS_URL, HOME_FAQ_ITEMS } from '../seo/faqData';
-import candlelitGobletImage from '../assets/images/Speise2.webp';
+import candlelitGobletImage from '../assets/images/galerie/drachen-taverne-zittau-rustikalplatte-grillgenuss.webp';
 import essenDrakImage from '../assets/images/essen-restaurant-zittau-drak.webp';
 import logoDrak from '../assets/images/logo-drak.webp';
 import headerVideo from '../assets/images/headervideo.webm';
