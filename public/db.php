@@ -153,6 +153,33 @@ function getDb(): PDO {
 }
 
 /**
+ * Öffnet eine strikt schreibgeschützte (Read-Only) PDO-Verbindung zur SQLite-Datenbank.
+ * Erstellt KEINE Dateien, KEINE Tabellen und führt KEINE Schreib-Pragmas aus.
+ * Gibt null zurück, falls die Datenbankdatei noch nicht existiert oder nicht lesbar ist.
+ */
+function getReadOnlyDb(?string $customDbFile = null): ?PDO {
+    $dbFile = $customDbFile ?? (__DIR__ . '/data/reservations.sqlite');
+    if (!file_exists($dbFile) || !is_readable($dbFile)) {
+        return null;
+    }
+
+    $options = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_TIMEOUT            => 3,
+    ];
+    if (defined('PDO::SQLITE_ATTR_OPEN_FLAGS') && defined('PDO::SQLITE_OPEN_READONLY')) {
+        $options[PDO::SQLITE_ATTR_OPEN_FLAGS] = PDO::SQLITE_OPEN_READONLY;
+    }
+
+    $pdo = new PDO('sqlite:' . $dbFile, null, null, $options);
+    $pdo->exec('PRAGMA query_only = ON;');
+    $pdo->exec('PRAGMA busy_timeout = 3000;');
+
+    return $pdo;
+}
+
+/**
  * Pfad zur Notfall-Fallback-Queue für den Fall kurzzeitiger DB-Sperren.
  */
 function getFallbackQueueFile(): string {

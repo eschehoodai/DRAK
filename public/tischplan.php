@@ -1321,6 +1321,9 @@ $formattedDateDe = date('d.m.Y', strtotime($selectedDate));
                 <a href="admin.php" class="btn btn-sm" title="Zur Speisekarten-Verwaltung">
                     🍲 Speisekarte
                 </a>
+                <a href="admin.php?tab=statistiken" class="btn btn-sm" title="Zur Reservierungs-Statistik">
+                    📊 Statistiken
+                </a>
                 <a href="tischplan.php?action=logout" class="btn btn-danger btn-sm" title="Abmelden">
                     Abmelden
                 </a>
